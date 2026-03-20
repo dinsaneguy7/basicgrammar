@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 9 English Grammar — CDC Nepal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0d1b2a;--bg2:#112236;--bg3:#17304a;--card:#14253a;--card2:#1a2f45;
+    --border:#1e3a54;--gold:#f5a623;--gold2:#ffcc6b;--teal:#3fcfbf;--teal2:#a8f0e8;
+    --rose:#ff6b7a;--lavender:#a78bfa;--text:#e8e0d4;--text2:#9cb3cc;--text3:#5c7d99;
+    --correct:#34d399;--wrong:#f87171;--warning:#fbbf24;--shadow:rgba(0,0,0,0.4);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+  body::before{content:'';position:fixed;inset:0;z-index:0;
+    background:radial-gradient(ellipse 80% 50% at 20% -10%,rgba(245,166,35,.08) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 110%,rgba(63,207,191,.07) 0%,transparent 60%),
+    repeating-linear-gradient(0deg,transparent,transparent 50px,rgba(255,255,255,.01) 50px,rgba(255,255,255,.01) 51px),
+    repeating-linear-gradient(90deg,transparent,transparent 50px,rgba(255,255,255,.01) 50px,rgba(255,255,255,.01) 51px);
+    pointer-events:none;}
+  .screen{display:none;position:relative;z-index:1;min-height:100vh;}
+  .screen.active{display:block;}
+  nav{position:sticky;top:0;z-index:100;background:rgba(13,27,42,.92);backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;
+    justify-content:space-between;height:62px;}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--gold);
+    letter-spacing:.02em;cursor:pointer;display:flex;align-items:center;gap:.6rem;}
+  .nav-right{display:flex;align-items:center;gap:1rem;}
+  .nav-btn{font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;padding:.45rem 1.1rem;
+    border-radius:8px;cursor:pointer;border:none;transition:all .2s;letter-spacing:.03em;text-transform:uppercase;}
+  .nav-btn.outline{background:transparent;border:1.5px solid var(--border);color:var(--text2);}
+  .nav-btn.outline:hover{border-color:var(--gold);color:var(--gold);}
+  .nav-btn.solid{background:var(--gold);color:#0d1b2a;}
+  .nav-btn.solid:hover{background:var(--gold2);}
+  .hero{padding:5rem 2rem 3rem;max-width:1100px;margin:0 auto;text-align:center;}
+  .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(245,166,35,.12);
+    border:1px solid rgba(245,166,35,.3);border-radius:100px;padding:.35rem 1rem;font-size:.78rem;
+    font-weight:600;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.5rem;
+    animation:fadeDown .6s ease both;}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;
+    line-height:1.12;margin-bottom:1.2rem;animation:fadeDown .7s ease .1s both;}
+  .hero h1 em{font-style:normal;color:var(--gold);}
+  .hero p{font-size:1.05rem;color:var(--text2);max-width:600px;margin:0 auto 2.5rem;line-height:1.7;
+    animation:fadeDown .7s ease .2s both;}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeDown .7s ease .3s both;}
+  .btn-primary{background:linear-gradient(135deg,var(--gold),#e8920e);color:#0d1b2a;font-family:'DM Sans',sans-serif;
+    font-size:.95rem;font-weight:700;padding:.85rem 2.2rem;border-radius:12px;border:none;cursor:pointer;
+    box-shadow:0 4px 20px rgba(245,166,35,.3);transition:all .2s;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,166,35,.4);}
+  .btn-secondary{background:var(--card);color:var(--text);font-family:'DM Sans',sans-serif;font-size:.95rem;
+    font-weight:600;padding:.85rem 2.2rem;border-radius:12px;border:1.5px solid var(--border);cursor:pointer;transition:all .2s;}
+  .btn-secondary:hover{border-color:var(--teal);color:var(--teal);}
+  .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);
+    max-width:1100px;margin:2rem auto;border:1px solid var(--border);border-radius:16px;overflow:hidden;
+    animation:fadeUp .7s ease .4s both;}
+  .stat{background:var(--card);padding:1.4rem 1.2rem;text-align:center;}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold);}
+  .stat-label{font-size:.78rem;color:var(--text3);margin-top:.2rem;text-transform:uppercase;letter-spacing:.06em;}
+  .home-sections{max-width:1100px;margin:0 auto;padding:0 2rem;}
+  .section-title{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;margin-bottom:.4rem;}
+  .section-sub{color:var(--text3);font-size:.9rem;margin-bottom:2rem;}
+  .topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.2rem;
+    max-width:1100px;margin:0 auto 4rem;padding:0 2rem;}
+  .topic-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:1.6rem;
+    cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
+  .topic-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:var(--accent-color,var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .3s ease;}
+  .topic-card:hover{border-color:var(--accent-color,var(--gold));transform:translateY(-3px);box-shadow:0 12px 40px var(--shadow);}
+  .topic-card:hover::before{transform:scaleX(1);}
+  .topic-icon{font-size:2rem;margin-bottom:.8rem;}
+  .topic-num{font-size:.7rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem;}
+  .topic-name{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:700;margin-bottom:.5rem;}
+  .topic-desc{font-size:.83rem;color:var(--text2);line-height:1.6;margin-bottom:1rem;}
+  .topic-meta{display:flex;gap:.6rem;flex-wrap:wrap;}
+  .tag{font-size:.7rem;font-weight:600;padding:.25rem .65rem;border-radius:100px;
+    background:rgba(255,255,255,.06);color:var(--text3);letter-spacing:.04em;}
+  .topic-progress{margin-top:1rem;}
+  .progress-bar-bg{background:var(--bg3);border-radius:100px;height:5px;}
+  .progress-bar-fill{height:5px;border-radius:100px;transition:width .5s;background:var(--accent-color,var(--gold));}
+  .progress-label{font-size:.7rem;color:var(--text3);margin-top:.4rem;}
+  .learn-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:1.8rem 2rem;}
+  .breadcrumb{font-size:.78rem;color:var(--text3);margin-bottom:.5rem;cursor:pointer;}
+  .breadcrumb:hover{color:var(--gold);}
+  .learn-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;}
+  .learn-body{max-width:860px;margin:0 auto;padding:2.5rem 2rem;}
+  .tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:2rem;}
+  .tab{font-size:.82rem;font-weight:600;padding:.5rem 1.1rem;border-radius:8px;cursor:pointer;
+    border:1.5px solid var(--border);color:var(--text2);transition:all .2s;background:transparent;}
+  .tab.active,.tab:hover{background:var(--gold);color:#0d1b2a;border-color:var(--gold);}
+  .lesson-section{margin-bottom:2.5rem;}
+  .lesson-h2{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--gold);
+    margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.6rem;}
+  .lesson-h3{font-size:1rem;font-weight:700;color:var(--teal);margin:1.2rem 0 .6rem;}
+  .lesson-p{font-size:.93rem;line-height:1.75;color:var(--text2);margin-bottom:.8rem;}
+  .formula-box{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--gold);
+    border-radius:10px;padding:1.1rem 1.3rem;font-family:'DM Mono',monospace;font-size:.85rem;
+    color:var(--gold2);margin:.8rem 0 1rem;white-space:pre-wrap;line-height:1.8;}
+  .example-box{background:rgba(63,207,191,.06);border:1px solid rgba(63,207,191,.2);border-radius:10px;
+    padding:1.1rem 1.3rem;margin:.8rem 0 1rem;}
+  .example-box p{font-size:.88rem;line-height:1.8;color:var(--text2);}
+  .example-box p strong{color:var(--teal);}
+  .tip-box{background:rgba(245,166,35,.07);border:1px solid rgba(245,166,35,.25);border-radius:10px;
+    padding:1.2rem 1.4rem;margin:1.2rem 0;}
+  .tip-box .tip-title{font-weight:700;color:var(--gold);margin-bottom:.6rem;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;}
+  .tip-box ul{padding-left:1.2rem;}
+  .tip-box li{font-size:.87rem;color:var(--text2);margin-bottom:.4rem;line-height:1.6;}
+  .table-wrap{overflow-x:auto;margin:1rem 0;}
+  table{width:100%;border-collapse:collapse;font-size:.85rem;}
+  th{background:var(--bg3);color:var(--gold);font-weight:700;padding:.7rem 1rem;text-align:left;
+    border:1px solid var(--border);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;}
+  td{padding:.65rem 1rem;border:1px solid var(--border);color:var(--text2);}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02);}
+  tr:hover td{background:rgba(245,166,35,.04);}
+  .quiz-container{max-width:780px;margin:0 auto;padding:2.5rem 2rem;}
+  .quiz-header-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;}
+  .quiz-topic-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;}
+  .quiz-counter{font-size:.82rem;color:var(--text3);font-family:'DM Mono',monospace;}
+  .quiz-progress-strip{height:6px;background:var(--bg3);border-radius:100px;margin-bottom:2rem;}
+  .quiz-progress-fill{height:6px;border-radius:100px;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .4s;}
+  .question-card{background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:2rem;margin-bottom:1.5rem;}
+  .q-number{font-size:.72rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem;}
+  .q-text{font-size:1.05rem;line-height:1.65;color:var(--text);margin-bottom:1.6rem;font-weight:500;}
+  .options{display:grid;gap:.7rem;}
+  .option{background:var(--bg2);border:1.5px solid var(--border);border-radius:12px;padding:.9rem 1.2rem;
+    cursor:pointer;transition:all .2s;font-size:.92rem;color:var(--text2);display:flex;align-items:center;
+    gap:.8rem;user-select:none;}
+  .option-letter{width:26px;height:26px;border-radius:50%;background:var(--bg3);border:1.5px solid var(--border);
+    display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--text3);
+    flex-shrink:0;transition:all .2s;font-family:'DM Mono',monospace;}
+  .option:hover:not(.disabled){border-color:var(--gold);color:var(--text);}
+  .option:hover:not(.disabled) .option-letter{background:var(--gold);color:#0d1b2a;border-color:var(--gold);}
+  .option.correct{background:rgba(52,211,153,.1);border-color:var(--correct);color:var(--correct);}
+  .option.correct .option-letter{background:var(--correct);color:#0d1b2a;border-color:var(--correct);}
+  .option.wrong{background:rgba(248,113,113,.1);border-color:var(--wrong);color:var(--wrong);}
+  .option.wrong .option-letter{background:var(--wrong);color:white;border-color:var(--wrong);}
+  .option.disabled{cursor:default;}
+  .explanation{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.2);border-radius:12px;
+    padding:1rem 1.2rem;margin-top:1rem;font-size:.87rem;color:var(--text2);line-height:1.65;display:none;}
+  .explanation.show{display:block;}
+  .quiz-actions{display:flex;justify-content:flex-end;gap:.8rem;margin-top:1.5rem;}
+  .btn-next{background:linear-gradient(135deg,var(--gold),#e8920e);color:#0d1b2a;font-family:'DM Sans',sans-serif;
+    font-size:.9rem;font-weight:700;padding:.75rem 2rem;border-radius:10px;border:none;cursor:pointer;transition:all .2s;}
+  .btn-next:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,166,35,.35);}
+  .btn-next:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+  .result-container{max-width:700px;margin:0 auto;padding:3rem 2rem;text-align:center;}
+  .result-emoji{font-size:4rem;margin-bottom:1rem;animation:bounceIn .6s ease;}
+  .result-title{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;margin-bottom:.5rem;}
+  .result-subtitle{color:var(--text2);margin-bottom:2.5rem;font-size:.95rem;}
+  .score-ring-wrap{display:flex;justify-content:center;margin-bottom:2.5rem;}
+  .score-ring{position:relative;width:160px;height:160px;}
+  .score-ring svg{transform:rotate(-90deg);}
+  .score-ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .score-big{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;}
+  .score-of{font-size:.78rem;color:var(--text3);}
+  .result-breakdown{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:2rem;}
+  .breakdown-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.2rem;}
+  .bd-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;}
+  .bd-label{font-size:.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-top:.2rem;}
+  .result-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+  .review-list{text-align:left;margin-top:2rem;}
+  .review-item{background:var(--card);border:1px solid var(--border);border-radius:12px;
+    padding:1rem 1.2rem;margin-bottom:.8rem;border-left:3px solid var(--border);}
+  .review-item.correct-item{border-left-color:var(--correct);}
+  .review-item.wrong-item{border-left-color:var(--wrong);}
+  .review-q{font-size:.88rem;font-weight:600;margin-bottom:.4rem;}
+  .review-a{font-size:.82rem;color:var(--text3);}
+  .review-a span.correct{color:var(--correct);}
+  .review-a span.wrong{color:var(--wrong);}
+  .test-setup{max-width:680px;margin:0 auto;padding:3rem 2rem;text-align:center;}
+  .test-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;margin-bottom:.6rem;}
+  .test-desc{color:var(--text2);margin-bottom:2.5rem;font-size:.95rem;line-height:1.7;}
+  .test-options-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2.5rem;}
+  .test-option-card{background:var(--card);border:2px solid var(--border);border-radius:14px;
+    padding:1.3rem;cursor:pointer;transition:all .2s;text-align:left;}
+  .test-option-card:hover,.test-option-card.active{border-color:var(--gold);background:rgba(245,166,35,.06);}
+  .test-option-card h4{font-size:.95rem;font-weight:700;margin-bottom:.3rem;}
+  .test-option-card p{font-size:.8rem;color:var(--text3);}
+  .progress-screen{max-width:900px;margin:0 auto;padding:2.5rem 2rem;}
+  .progress-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:1.5rem;}
+  .prog-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem;}
+  .prog-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem;}
+  .prog-icon{font-size:1.4rem;}
+  .prog-score{font-family:'DM Mono',monospace;font-size:.82rem;color:var(--text3);}
+  .prog-name{font-size:.88rem;font-weight:700;margin-bottom:.6rem;}
+  .section-hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.5rem;}
+  .fade-in{animation:fadeUp .5s ease both;}
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes bounceIn{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.15)}80%{transform:scale(.95)}100%{transform:scale(1);opacity:1}}
+  ::-webkit-scrollbar{width:6px;height:6px}
+  ::-webkit-scrollbar-track{background:var(--bg2)}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:100px}
+  @media(max-width:640px){.stats-bar{grid-template-columns:1fr 1fr}.test-options-grid{grid-template-columns:1fr}nav{padding:0 1rem}.topic-grid{padding:0 1rem}}
+</style>
+</head>
+<body>
+<nav id="main-nav">
+  <div class="nav-logo" onclick="goHome()"><span>📚</span> GrammarNepal</div>
+  <div class="nav-right">
+    <button class="nav-btn outline" onclick="showScreen('progress-screen')">My Progress</button>
+    <button class="nav-btn solid" onclick="startFullTest()">📝 Full Test</button>
+  </div>
+</nav>
+
+<div id="home-screen" class="screen active">
+  <div class="hero">
+    <div class="hero-badge">🇳🇵 CDC Nepal Curriculum · Class 9</div>
+    <h1>Master <em>English Grammar</em><br>One Topic at a Time</h1>
+    <p>Complete lessons, exercises, and quizzes for all 8 Class 9 grammar topics. Study at your pace and track every score.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.querySelector('.topic-grid').scrollIntoView({behavior:'smooth'})">Start Learning →</button>
+      <button class="btn-secondary" onclick="startFullTest()">Take Full Test</button>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Grammar Topics</div></div>
+    <div class="stat"><div class="stat-num">80</div><div class="stat-label">Practice Questions</div></div>
+    <div class="stat"><div class="stat-num" id="completed-stat">0</div><div class="stat-label">Topics Completed</div></div>
+    <div class="stat"><div class="stat-num" id="avg-score-stat">—</div><div class="stat-label">Average Score</div></div>
+  </div>
+  <div class="home-sections">
+    <div class="section-hdr">
+      <div><div class="section-title">Grammar Topics</div><div class="section-sub">Click any topic to open lessons and take a quiz</div></div>
+    </div>
+  </div>
+  <div class="topic-grid" id="topic-grid"></div>
+</div>
+
+<div id="learn-screen" class="screen">
+  <div class="learn-header">
+    <div class="breadcrumb" onclick="goHome()">← All Topics</div>
+    <div class="learn-title" id="learn-title"></div>
+  </div>
+  <div class="learn-body">
+    <div class="tabs" id="lesson-tabs"></div>
+    <div id="lesson-content"></div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <button class="btn-primary" onclick="startTopicQuiz()">Take Quiz for This Topic →</button>
+    </div>
+  </div>
+</div>
+
+<div id="quiz-screen" class="screen">
+  <div class="quiz-container">
+    <div class="quiz-header-bar">
+      <div>
+        <div class="quiz-topic-name" id="quiz-topic-name"></div>
+        <div class="quiz-counter" id="quiz-counter">Question 1 / 10</div>
+      </div>
+      <button class="nav-btn outline" onclick="goHome()">✕ Exit</button>
+    </div>
+    <div class="quiz-progress-strip"><div class="quiz-progress-fill" id="quiz-progress" style="width:0%"></div></div>
+    <div id="quiz-question-area"></div>
+    <div class="quiz-actions">
+      <button class="btn-next" id="next-btn" onclick="nextQuestion()" disabled>Next →</button>
+    </div>
+  </div>
+</div>
+
+<div id="result-screen" class="screen">
+  <div class="result-container">
+    <div class="result-emoji" id="result-emoji">🎉</div>
+    <div class="result-title" id="result-title">Well Done!</div>
+    <div class="result-subtitle" id="result-subtitle"></div>
+    <div class="score-ring-wrap">
+      <div class="score-ring">
+        <svg width="160" height="160" viewBox="0 0 160 160">
+          <circle cx="80" cy="80" r="68" fill="none" stroke="var(--bg3)" stroke-width="12"/>
+          <circle cx="80" cy="80" r="68" fill="none" stroke="var(--gold)" stroke-width="12"
+            stroke-linecap="round" stroke-dasharray="427" id="score-circle" stroke-dashoffset="427"/>
+        </svg>
+        <div class="score-ring-text">
+          <div class="score-big" id="score-big">0</div>
+          <div class="score-of" id="score-of">/ 10</div>
+        </div>
+      </div>
+    </div>
+    <div class="result-breakdown">
+      <div class="breakdown-card"><div class="bd-num" id="bd-correct" style="color:var(--correct)">0</div><div class="bd-label">Correct</div></div>
+      <div class="breakdown-card"><div class="bd-num" id="bd-wrong" style="color:var(--wrong)">0</div><div class="bd-label">Wrong</div></div>
+      <div class="breakdown-card"><div class="bd-num" id="bd-pct" style="color:var(--gold)">0%</div><div class="bd-label">Score</div></div>
+    </div>
+    <div class="result-btns">
+      <button class="btn-secondary" onclick="showReview()">Review Answers</button>
+      <button class="btn-primary" onclick="retryQuiz()">Retry Quiz</button>
+      <button class="btn-secondary" onclick="goHome()">All Topics</button>
+    </div>
+    <div class="review-list" id="review-list" style="display:none"></div>
+  </div>
+</div>
+
+<div id="test-screen" class="screen">
+  <div id="test-setup-view">
+    <div class="test-setup">
+      <div style="font-size:2.5rem;margin-bottom:1rem;">📋</div>
+      <div class="test-title">Full Grammar Test</div>
+      <div class="test-desc">Test yourself across all 8 grammar topics. Choose your mode below.</div>
+      <div class="test-options-grid">
+        <div class="test-option-card active" onclick="selectTestType(this,'quick')">
+          <h4>⚡ Quick Test</h4><p>24 questions · ~15 min · 3 per topic</p>
+        </div>
+        <div class="test-option-card" onclick="selectTestType(this,'full')">
+          <h4>📝 Full Test</h4><p>80 questions · ~45 min · 10 per topic</p>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="launchFullTest()" style="width:100%;padding:1rem;">Begin Test →</button>
+      <div style="margin-top:1rem;"><button class="btn-secondary" onclick="goHome()" style="width:100%">← Back</button></div>
+    </div>
+  </div>
+  <div id="test-quiz-view" style="display:none">
+    <div class="quiz-container">
+      <div class="quiz-header-bar">
+        <div>
+          <div class="quiz-topic-name" id="test-topic-label"></div>
+          <div class="quiz-counter" id="test-counter"></div>
+        </div>
+        <button class="nav-btn outline" onclick="confirmExitTest()">✕ Exit</button>
+      </div>
+      <div class="quiz-progress-strip"><div class="quiz-progress-fill" id="test-progress" style="width:0%"></div></div>
+      <div id="test-question-area"></div>
+      <div class="quiz-actions">
+        <button class="btn-next" id="test-next-btn" onclick="nextTestQuestion()" disabled>Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="progress-screen" class="screen">
+  <div class="progress-screen">
+    <div class="breadcrumb" onclick="goHome()">← Home</div>
+    <div class="section-title" style="margin-top:.5rem;">My Progress</div>
+    <div class="section-sub">Your quiz performance across all topics</div>
+    <div class="progress-grid" id="progress-grid"></div>
+    <div style="margin-top:2rem;text-align:center;">
+      <button class="btn-primary" onclick="startFullTest()">Take Full Test</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TOPICS=[{id:'tenses',name:'Tenses',icon:'⏰',color:'#f5a623',desc:'Simple, Continuous & Perfect tenses — Past, Present & Future.',tags:['9 Tense Forms','Time Markers','V1/V2/V3'],lessons:[{title:'Present Tenses',content:`<div class="lesson-section"><div class="lesson-h2">⏰ Present Tenses</div><div class="lesson-h3">1. Simple Present</div><div class="lesson-p">Used for <strong>habits, routines, general truths, facts</strong> and timetables.</div><div class="formula-box">Subject + V1  (He/She/It → V1+s/es)
+e.g.  She reads every day.
+      He does not read every day.
+      Does she read every day?</div><div class="example-box"><p><strong>Habit:</strong> Ram goes to school by bus every morning.</p><p><strong>Fact:</strong> The sun rises in the east.</p><p><strong>Schedule:</strong> The train leaves at 6 a.m.</p><p><strong>Science:</strong> Water boils at 100°C.</p></div><div class="lesson-h3">2. Present Continuous</div><div class="lesson-p">Actions <strong>happening right now</strong>, temporary situations, or future arrangements.</div><div class="formula-box">Subject + am/is/are + V-ing
+e.g.  She is reading right now.
+      They are arriving tomorrow. (arrangement)</div><div class="example-box"><p><strong>Now:</strong> The children are playing in the garden.</p><p><strong>Temporary:</strong> She is studying for her exams these days.</p><p><strong>Arrangement:</strong> We are meeting at 3 p.m. tomorrow.</p></div><div class="lesson-h3">3. Present Perfect</div><div class="lesson-p">Connects past with present. Key words: <strong>just, already, yet, ever, never, since, for</strong>.</div><div class="formula-box">Subject + have/has + V3
+e.g.  She has just finished her homework.
+      I have never visited Pokhara.
+      He has lived here since 2015.</div><div class="example-box"><p>She <strong>has just submitted</strong> the report.</p><p>Have you <strong>ever climbed</strong> a mountain?</p><p>They <strong>have lived</strong> here for ten years.</p></div><div class="tip-box"><div class="tip-title">💡 Key Tips</div><ul><li>Simple Present → facts, habits, general truths.</li><li>Never use Present Continuous with stative verbs: know, love, believe, want.</li><li>Present Perfect + since = point in time; + for = duration of time.</li><li>Use Simple Present (not future) after: when, if, after, before, as soon as.</li></ul></div></div>`},{title:'Past Tenses',content:`<div class="lesson-section"><div class="lesson-h2">⏳ Past Tenses</div><div class="lesson-h3">4. Simple Past</div><div class="lesson-p">Completed actions at a <strong>definite time</strong> in the past. Key words: yesterday, ago, last week/year, in 2015.</div><div class="formula-box">Subject + V2 (Past form)
+e.g.  She wrote a letter yesterday.
+      He did not come yesterday.
+      Did she write a letter?</div><div class="example-box"><p>She <strong>wrote</strong> a letter to her friend last Monday.</p><p>The earthquake <strong>struck</strong> in 2015.</p></div><div class="lesson-h3">5. Past Continuous</div><div class="lesson-p">Action in progress at a specific past time, or a longer action interrupted by a shorter one.</div><div class="formula-box">Subject + was/were + V-ing
+e.g.  She was cooking at 7 p.m.
+      While I was studying, the phone rang.</div><div class="example-box"><p>They <strong>were playing</strong> football when it started to rain.</p><p>What <strong>were you doing</strong> at midnight?</p></div><div class="lesson-h3">6. Past Perfect</div><div class="lesson-p">The "past of the past" — completed <strong>before</strong> another past action. Key words: before, after, already, by the time.</div><div class="formula-box">Subject + had + V3
+e.g.  She had finished dinner before he arrived.
+      By the time we reached, the train had left.</div><div class="example-box"><p>He <strong>had never eaten</strong> sushi before he visited Japan.</p><p>They <strong>had not studied</strong>, so they failed.</p></div><div class="tip-box"><div class="tip-title">💡 Key Tips</div><ul><li>Use Simple Past when exact time is stated (yesterday, last year, in 2010).</li><li>While + Past Continuous → two simultaneous past actions.</li><li>Past Perfect = the earlier of two past events.</li></ul></div></div>`},{title:'Future Tenses',content:`<div class="lesson-section"><div class="lesson-h2">🔮 Future Tenses</div><div class="lesson-h3">7. Simple Future (will)</div><div class="lesson-p">Spontaneous decisions, predictions, promises, offers.</div><div class="formula-box">Subject + will + V1
+I will call you. (promise)  |  It will rain. (prediction)</div><div class="lesson-h3">8. Future Continuous</div><div class="lesson-p">Action <strong>in progress at a specific future time</strong>.</div><div class="formula-box">Subject + will + be + V-ing
+This time tomorrow, I will be sitting in the exam.</div><div class="lesson-h3">9. Future Perfect</div><div class="lesson-p">Action <strong>completed before</strong> a specific future time. Key words: by, before.</div><div class="formula-box">Subject + will + have + V3
+By next Monday, she will have finished the project.</div><div class="lesson-h3">Going To</div><div class="lesson-p">Pre-planned intention or prediction with present evidence.</div><div class="example-box"><p>We <strong>are going to visit</strong> Pokhara next month. (plan)</p><p>Look at those clouds — it <strong>is going to rain</strong>! (evidence)</p></div><div class="lesson-h3">Quick Reference</div><div class="table-wrap"><table><tr><th>Tense</th><th>Formula</th><th>Example</th></tr><tr><td>Simple Present</td><td>V1 / V1+s</td><td>She reads.</td></tr><tr><td>Present Continuous</td><td>am/is/are + V-ing</td><td>She is reading.</td></tr><tr><td>Present Perfect</td><td>have/has + V3</td><td>She has read.</td></tr><tr><td>Simple Past</td><td>V2</td><td>She read.</td></tr><tr><td>Past Continuous</td><td>was/were + V-ing</td><td>She was reading.</td></tr><tr><td>Past Perfect</td><td>had + V3</td><td>She had read.</td></tr><tr><td>Simple Future</td><td>will + V1</td><td>She will read.</td></tr><tr><td>Future Continuous</td><td>will be + V-ing</td><td>She will be reading.</td></tr><tr><td>Future Perfect</td><td>will have + V3</td><td>She will have read.</td></tr></table></div><div class="tip-box"><div class="tip-title">💡 Key Tips</div><ul><li>will = spontaneous decision/promise. going to = pre-planned intention.</li><li>Do NOT use future tenses after: when, if, after, before, as soon as, until.</li><li>Future Perfect key phrase: "By + time → will have + V3."</li></ul></div></div>`}]},{id:'articles',name:'Articles & Determiners',icon:'📰',color:'#3fcfbf',desc:'A, An, The, and quantifiers like some, any, much, many.',tags:['A/An/The','Quantifiers','Zero Article'],lessons:[{title:'A / AN / THE',content:`<div class="lesson-section"><div class="lesson-h2">📰 Articles</div><div class="lesson-h3">Indefinite Articles: A / AN</div><div class="lesson-p">Used for non-specific nouns. Choice depends on the <strong>sound</strong>, not the letter.</div><div class="formula-box">A  → before a CONSONANT sound:  a book, a university ('u' = 'yoo')
+AN → before a VOWEL sound:    an apple, an hour ('h' is silent)</div><div class="example-box"><p>She is <strong>a</strong> doctor. (profession)</p><p>He has <strong>a</strong> European passport. ('Eu' = 'yoo' sound)</p><p>It is <strong>an</strong> honest mistake. ('h' is silent)</p><p>There is <strong>an</strong> umbrella on the table.</p></div><div class="lesson-h3">Definite Article: THE</div><div class="lesson-p">Used when the noun is <strong>specific and known</strong>.</div><div class="formula-box">Use THE when:
+• Second mention: I saw a dog. The dog was black.
+• Unique: the sun, the moon, the president
+• Superlatives: the best, the tallest
+• Musical instruments: He plays the violin.
+• Rivers, ranges: the Ganges, the Himalayas
+• Countries with Republic/Kingdom: the USA, the UK</div><div class="example-box"><p>She is <strong>the</strong> tallest girl in class.</p><p>He plays <strong>the</strong> piano.</p><p><strong>The</strong> Amazon is the longest river.</p></div><div class="lesson-h3">Zero Article (No Article)</div><div class="formula-box">• Plural nouns generally: Cats are independent.
+• Uncountable nouns: Water is essential.
+• Languages, meals, sports, subjects: She speaks French. He loves cricket.
+• Abstract nouns: Honesty is the best policy.
+• Individual mountain peaks: Mount Everest</div><div class="tip-box"><div class="tip-title">💡 Key Tips</div><ul><li>A/AN → SOUND, not spelling. 'a university', 'an hour', 'an MBA'.</li><li>THE → specific, second mention, unique items.</li><li>Languages, meals, sports → NO article.</li><li>"Go to school" (general) → no article. "The school near my house" → with article.</li></ul></div></div>`},{title:'Determiners',content:`<div class="lesson-section"><div class="lesson-h2">🔢 Determiners & Quantifiers</div><div class="table-wrap"><table><tr><th>Type</th><th>Words</th><th>Example</th></tr><tr><td>Possessive</td><td>my, your, his, her, its, our, their</td><td>This is my book.</td></tr><tr><td>Demonstrative</td><td>this, that, these, those</td><td>Those flowers are beautiful.</td></tr><tr><td>Quantifiers</td><td>some, any, many, much, few, little</td><td>She has few friends.</td></tr><tr><td>Distributive</td><td>each, every, either, neither</td><td>Every student must attend.</td></tr></table></div><div class="lesson-h3">Some vs. Any</div><div class="formula-box">SOME → affirmative & polite offers:  She bought some milk.
+ANY  → negatives & questions:        She didn't buy any milk.</div><div class="lesson-h3">Much / Many / Little / Few</div><div class="formula-box">MUCH / LITTLE → UNCOUNTABLE: much water, little time
+MANY / FEW   → COUNTABLE:   many books, few students
+
+A FEW / A LITTLE → positive (= some): I have a few friends.
+FEW / LITTLE     → negative (= almost none): Few students passed.</div><div class="tip-box"><div class="tip-title">💡 Key Tips</div><ul><li>few (negative – hardly any) vs. a few (positive – some).</li><li>Every, each, neither, either → singular verb.</li><li>Demonstratives: this/that (singular), these/those (plural).</li></ul></div></div>`}]},{id:'prepositions',name:'Prepositions',icon:'📍',color:'#a78bfa',desc:'Time, place, and direction prepositions with rules and collocations.',tags:['in/on/at','Direction','Since/For'],lessons:[{title:'Time & Place',content:`<div class="lesson-section"><div class="lesson-h2">📍 Prepositions of Time & Place</div><div class="lesson-h3">IN / ON / AT — Time</div><div class="table-wrap"><table><tr><th>Prep.</th><th>Used with</th><th>Example</th></tr><tr><td><strong>IN</strong></td><td>Months, years, seasons, centuries, morning/afternoon/evening</td><td>in January / in 2023 / in summer / in the morning</td></tr><tr><td><strong>ON</strong></td><td>Days, dates, specific days + part of day</td><td>on Monday / on 15th March / on Monday morning</td></tr><tr><td><strong>AT</strong></td><td>Exact times, holidays (general), night, noon</td><td>at 5 o'clock / at noon / at Christmas / at night</td></tr></table></div><div class="lesson-h3">IN / ON / AT — Place</div><div class="formula-box">IN  → enclosed spaces, countries, cities:  in Nepal / in the room
+ON  → surfaces, floors:  on the table / on the 3rd floor
+AT  → specific points, addresses:  at the bus stop / at 45 Main Street</div><div class="lesson-h3">Other Time Prepositions</div><div class="example-box"><p><strong>since</strong> + point: She has lived here since 2019.</p><p><strong>for</strong> + duration: I studied for three hours.</p><p><strong>by</strong> (deadline): Submit by Friday.</p><p><strong>until/till</strong>: Wait until I arrive.</p><p><strong>during</strong>: She slept during the film.</p></div><div class="tip-box"><div class="tip-title">💡 Key Tips</div><ul><li>IN (long periods) → ON (days/dates) → AT (exact times).</li><li>since = point in time; for = period of time.</li><li>"at night" but "in the morning / in the evening".</li><li>"on time" (punctual) vs. "in time" (early enough).</li></ul></div></div>`},{title:'Direction & Others',content:`<div class="lesson-section"><div class="lesson-h2">➡️ Direction & Position Prepositions</div><div class="table-wrap"><table><tr><th>Preposition</th><th>Meaning</th><th>Example</th></tr><tr><td>to</td><td>toward a destination</td><td>She went to school.</td></tr><tr><td>from</td><td>starting point</td><td>He came from Pokhara.</td></tr><tr><td>into</td><td>movement to inside</td><td>She walked into the room.</td></tr><tr><td>out of</td><td>movement from inside</td><td>He ran out of the building.</td></tr><tr><td>through</td><td>from one side to another</td><td>We drove through the tunnel.</td></tr><tr><td>across</td><td>from one side to other (surface)</td><td>She swam across the river.</td></tr><tr><td>along</td><td>following a path</td><td>We walked along the river.</td></tr><tr><td>past</td><td>going beyond without stopping</td><td>She walked past the shop.</td></tr></table></div><div class="lesson-h3">Position Prepositions</div><div class="example-box"><p><strong>above/below</strong>: She flew above the clouds.</p><p><strong>between</strong> (2): She sat between her parents.</p><p><strong>among</strong> (3+): He was among the crowd.</p><p><strong>behind/in front of</strong>: The park is behind the school.</p><p><strong>opposite</strong>: The bank is opposite the post office.</p><p><strong>under/over</strong>: The cat sat under the table.</p></div><div class="lesson-h3">Common Collocations</div><div class="formula-box">interested IN  |  good AT  |  afraid OF  |  responsible FOR
+married TO     |  fond OF  |  different FROM  |  depend ON
+congratulate ON  |  apologise FOR  |  agree WITH</div><div class="tip-box"><div class="tip-title">💡 Key Tips</div><ul><li>between (2 items) vs. among (3+ items).</li><li>into = direction; in = stationary location.</li><li>Reach, enter, approach, discuss → NO 'to' after them.</li></ul></div></div>`}]},{id:'transformation',name:'Sentence Transformation',icon:'🔄',color:'#ff6b7a',desc:'Active/Passive, Reported Speech, Question Tags and more.',tags:['Active/Passive','Reported Speech','Question Tags'],lessons:[{title:'Active & Passive',content:`<div class="lesson-section"><div class="lesson-h2">🔄 Active & Passive Voice</div><div class="formula-box">Active:  She wrote the letter.
+Passive: The letter was written by her.
+
+Formula: Object → Subject + be(correct form) + V3 + (by agent)</div><div class="table-wrap"><table><tr><th>Tense</th><th>Active</th><th>Passive</th></tr><tr><td>Simple Present</td><td>She writes a letter.</td><td>A letter is written by her.</td></tr><tr><td>Simple Past</td><td>She wrote a letter.</td><td>A letter was written by her.</td></tr><tr><td>Simple Future</td><td>She will write.</td><td>A letter will be written.</td></tr><tr><td>Present Continuous</td><td>She is writing.</td><td>A letter is being written.</td></tr><tr><td>Past Continuous</td><td>She was writing.</td><td>A letter was being written.</td></tr><tr><td>Present Perfect</td><td>She has written.</td><td>A letter has been written.</td></tr><tr><td>Past Perfect</td><td>She had written.</td><td>A letter had been written.</td></tr></table></div><div class="tip-box"><div class="tip-title">💡 Key Tips</div><ul><li>The 'by agent' can be dropped if obvious or unimportant.</li><li>Intransitive verbs (go, arrive, sleep) cannot be made passive.</li><li>Passive is preferred in formal writing and scientific reports.</li></ul></div></div>`},{title:'Reported Speech',content:`<div class="lesson-section"><div class="lesson-h2">💬 Direct & Indirect Speech</div><div class="lesson-h3">Tense Backshift</div><div class="table-wrap"><table><tr><th>Direct (said)</th><th>Indirect (reported)</th></tr><tr><td>Simple Present</td><td>Simple Past</td></tr><tr><td>Present Continuous</td><td>Past Continuous</td></tr><tr><td>Present Perfect</td><td>Past Perfect</td></tr><tr><td>Simple Past</td><td>Past Perfect</td></tr><tr><td>will</td><td>would</td></tr><tr><td>can</td><td>could</td></tr><tr><td>may</td><td>might</td></tr></table></div><div class="lesson-h3">Time & Place Changes</div><div class="formula-box">now → then  |  today → that day  |  yesterday → the day before
+tomorrow → the next day  |  here → there  |  this → that</div><div class="example-box"><p>Direct: She said, "I am studying English."</p><p>Indirect: She said that she <strong>was studying</strong> English.</p><br><p>Direct: He asked, "Where do you live?"</p><p>Indirect: He asked where I <strong>lived</strong>. (normal word order)</p><br><p>Direct: "Close the door," he said.</p><p>Indirect: He <strong>told me to close</strong> the door.</p></div><div class="tip-box"><div class="tip-title">💡 Key Tips</div><ul><li>'said to me' → 'told me'. 'say' cannot take an indirect object alone.</li><li>Indirect questions → normal word order, no question mark.</li><li>Yes/No questions → if/whether. WH-questions → WH-word.</li></ul></div></div>`},{title:'Question Tags',content:`<div class="lesson-section"><div class="lesson-h2">❓ Question Tags</div><div class="formula-box">RULE 1: Positive sentence → NEGATIVE tag
+         She is a teacher, isn't she?
+
+RULE 2: Negative sentence → POSITIVE tag
+         He doesn't play cricket, does he?
+
+RULE 3: Use same auxiliary as main clause.
+         They have left, haven't they?
+
+RULE 4: No auxiliary → use do/does/did.
+         She likes tea, doesn't she?
+
+SPECIAL:  I am → aren't I?  |  Let's → shall we?
+          Everyone/nobody → they/it in the tag</div><div class="example-box"><p>She studies every night, <strong>doesn't she?</strong></p><p>They haven't arrived, <strong>have they?</strong></p><p>Let's start, <strong>shall we?</strong></p><p>Nobody came, <strong>did they?</strong></p></div><div class="tip-box"><div class="tip-title">💡 Key Tips</div><ul><li>Tags ALWAYS use a pronoun, never the original noun.</li><li>Negative tags use contractions: isn't, wasn't, haven't, didn't.</li><li>Everyone, somebody, nobody → use 'they' in the tag.</li><li>Nothing, everything → use 'it' in the tag.</li></ul></div></div>`}]},{id:'clauses',name:'Clauses & Connectives',icon:'🔗',color:'#34d399',desc:'Joining sentences with conjunctions and subordinate clauses.',tags:['FANBOYS','Subordinating','Correlative'],lessons:[{title:'Types of Clauses',content:`<div class="lesson-section"><div class="lesson-h2">🔗 Clauses</div><div class="lesson-h3">Main Clause</div><div class="lesson-p">Stands alone as a complete sentence.</div><div class="example-box"><p>She is reading a book. | He finished his homework.</p></div><div class="lesson-h3">Subordinate Clause</div><div class="lesson-p">Cannot stand alone — depends on the main clause. Introduced by a subordinating conjunction.</div><div class="example-box"><p><em>Because she was tired,</em> she went to bed early.</p></div><div class="lesson-h3">Types of Subordinate Clauses</div><div class="table-wrap"><table><tr><th>Type</th><th>Function</th><th>Example</th></tr><tr><td>Noun Clause</td><td>Subject/object (that, what)</td><td>I know <em>that she is honest</em>.</td></tr><tr><td>Adjective Clause</td><td>Modifies noun (who, which, that)</td><td>The boy <em>who helped me</em> is kind.</td></tr><tr><td>Adverb Clause (Time)</td><td>Answers when?</td><td>She left <em>before the rain started</em>.</td></tr><tr><td>Adverb Clause (Reason)</td><td>Answers why?</td><td>He failed <em>because he didn't study</em>.</td></tr><tr><td>Adverb Clause (Condition)</td><td>States a condition</td><td><em>If you hurry</em>, you'll catch the bus.</td></tr><tr><td>Adverb Clause (Contrast)</td><td>Shows contrast</td><td><em>Although she was tired</em>, she worked.</td></tr></table></div><div class="tip-box"><div class="tip-title">💡 Key Tips</div><ul><li>If subordinate clause comes FIRST → put a comma after it.</li><li>Adjective clauses with 'who/whom/which' can be defining or non-defining.</li></ul></div></div>`},{title:'Connectives',content:`<div class="lesson-section"><div class="lesson-h2">🔗 Conjunctions & Connectives</div><div class="lesson-h3">Coordinating Conjunctions (FANBOYS)</div><div class="table-wrap"><table><tr><th>Word</th><th>Use</th><th>Example</th></tr><tr><td>For</td><td>Reason</td><td>He must be tired, for he worked all day.</td></tr><tr><td>And</td><td>Addition</td><td>She sings and dances.</td></tr><tr><td>Nor</td><td>Negative addition</td><td>He doesn't study, nor attend.</td></tr><tr><td>But</td><td>Contrast</td><td>He is poor but honest.</td></tr><tr><td>Or</td><td>Choice</td><td>Work hard or you will fail.</td></tr><tr><td>Yet</td><td>Surprising contrast</td><td>She is ill, yet she came.</td></tr><tr><td>So</td><td>Result</td><td>It rained, so we stayed inside.</td></tr></table></div><div class="lesson-h3">Subordinating Conjunctions</div><div class="formula-box">TIME:      when, while, after, before, as soon as, until, since
+CAUSE:     because, since, as
+CONDITION: if, unless, provided that, as long as
+CONTRAST:  although, though, even though, whereas
+PURPOSE:   so that, in order to
+RESULT:    so...that, such...that</div><div class="lesson-h3">Correlative Conjunctions</div><div class="example-box"><p><strong>Both...and:</strong> Both Sita and Rita are intelligent.</p><p><strong>Either...or:</strong> Either study or you will fail.</p><p><strong>Neither...nor:</strong> Neither he nor she attended.</p><p><strong>Not only...but also:</strong> She is not only clever but also hardworking.</p></div><div class="tip-box"><div class="tip-title">💡 Key Tips</div><ul><li>FANBOYS join equal clauses. Comma before them in compound sentences.</li><li>'Despite/In spite of' → noun/gerund, NOT a clause.</li><li>'Unless' = 'if not'. Correlatives: verb agrees with nearer subject.</li></ul></div></div>`}]},{id:'conditionals',name:'Conditionals',icon:'🌿',color:'#fbbf24',desc:'Zero, First, Second and Third conditional sentences.',tags:['Zero','First','Second','Third'],lessons:[{title:'All Conditionals',content:`<div class="lesson-section"><div class="lesson-h2">🌿 Conditionals</div><div class="lesson-h3">Zero — Always True</div><div class="formula-box">If + Simple Present, Simple Present
+If you heat ice, it melts. | If it rains, the ground gets wet.</div><div class="lesson-h3">First — Real / Possible Future</div><div class="formula-box">If + Simple Present, will + V1
+If it rains tomorrow, we will stay at home.
+Unless you hurry, you will miss the bus.</div><div class="lesson-h3">Second — Unreal / Hypothetical</div><div class="formula-box">If + Simple Past, would + V1
+NOTE: Use 'were' (not 'was') for all subjects in formal writing.
+If I had a lot of money, I would travel the world.
+If she were the president, she would reduce taxes.</div><div class="lesson-h3">Third — Unreal Past / Regret</div><div class="formula-box">If + Past Perfect (had + V3), would + have + V3
+If she had studied harder, she would have passed.
+He would have helped if you had asked.</div><div class="lesson-h3">Summary Table</div><div class="table-wrap"><table><tr><th>Type</th><th>Use</th><th>If-clause</th><th>Main clause</th></tr><tr><td>Zero</td><td>Always true</td><td>Present Simple</td><td>Present Simple</td></tr><tr><td>First</td><td>Possible future</td><td>Present Simple</td><td>will + V1</td></tr><tr><td>Second</td><td>Unreal present/future</td><td>Past Simple</td><td>would + V1</td></tr><tr><td>Third</td><td>Unreal past/regret</td><td>Past Perfect</td><td>would + have + V3</td></tr></table></div><div class="tip-box"><div class="tip-title">💡 Key Tips</div><ul><li>2nd conditional: always use 'were' (not 'was') in formal writing.</li><li>'Unless' = 'if not'. Works with 1st conditional.</li><li>Do NOT use 'will' in the if-clause of 1st conditional.</li><li>Mixed: If I had studied (3rd), I would be a doctor now (2nd).</li></ul></div></div>`}]},{id:'modals',name:'Modals',icon:'🎯',color:'#60a5fa',desc:'can, could, may, might, must, should, will, would and more.',tags:['Ability','Permission','Obligation','Probability'],lessons:[{title:'Core Modals',content:`<div class="lesson-section"><div class="lesson-h2">🎯 Modal Verbs</div><div class="lesson-p">Modal verbs express ability, permission, obligation, advice, possibility. <strong>Never inflected</strong> (no -s/-ed/-ing). Always followed by <strong>V1</strong>.</div><div class="lesson-h3">CAN / COULD</div><div class="example-box"><p><strong>can</strong> — Present ability: She can speak three languages.</p><p><strong>can</strong> — Informal permission: Can I use your pen?</p><p><strong>could</strong> — Past ability: He could run fast when young.</p><p><strong>could</strong> — Polite request: Could you please help me?</p></div><div class="lesson-h3">MAY / MIGHT</div><div class="example-box"><p><strong>may</strong> — Formal permission: May I come in?</p><p><strong>may</strong> — Possibility (50%): She may come tonight.</p><p><strong>might</strong> — Less certain: He might be at home.</p><p><strong>may</strong> — Wish: May you live long!</p></div><div class="lesson-h3">MUST / HAVE TO / NEED NOT</div><div class="example-box"><p><strong>must</strong> — Strong obligation: You must submit today.</p><p><strong>must not</strong> — Prohibition: You mustn't smoke here.</p><p><strong>must</strong> — Logical deduction: She must be tired (near certainty).</p><p><strong>need not</strong> — No necessity (no prohibition): You needn't come.</p></div><div class="lesson-h3">SHOULD / OUGHT TO</div><div class="example-box"><p><strong>should</strong> — Advice: You should see a doctor.</p><p><strong>should have + V3</strong> — Regret: You should have told me. (but didn't)</p></div><div class="lesson-h3">WILL / WOULD / SHALL / USED TO</div><div class="example-box"><p><strong>will</strong> — Promise/prediction: I will never lie to you.</p><p><strong>would</strong> — Polite request: Would you mind closing the door?</p><p><strong>would</strong> — Past habit: She would walk to school as a child.</p><p><strong>shall</strong> — Suggestion: Shall we go for a walk?</p><p><strong>used to</strong> — Past habit (no longer): He used to play football daily.</p></div><div class="tip-box"><div class="tip-title">💡 Key Tips</div><ul><li>Modals NEVER change form. No -s, -ed, or -ing.</li><li>MUST NOT = prohibition. NEED NOT = no obligation (you can choose).</li><li>CAN = informal permission. MAY = formal permission.</li><li>'Should have + V3' = past regret or criticism.</li><li>'Would rather + V1' = preference: I'd rather walk than drive.</li></ul></div></div>`}]},{id:'writing',name:'Grammar in Writing',icon:'✍️',color:'#fb7185',desc:'Cloze tests, error correction, formal & informal writing.',tags:['Gap Fill','Editing','Letter Writing'],lessons:[{title:'Cloze & Editing',content:`<div class="lesson-section"><div class="lesson-h2">✍️ Cloze Test & Editing</div><div class="lesson-h3">Cloze Test Strategy</div><div class="formula-box">Step 1: Read the whole passage for overall meaning.
+Step 2: Look at words before AND after each gap.
+Step 3: Identify part of speech needed: verb, article, preposition, conjunction.
+Step 4: Check tense consistency throughout the passage.
+Step 5: Re-read after filling to verify it sounds natural.</div><div class="lesson-h3">Common Editing Errors</div><div class="table-wrap"><table><tr><th>Error Type</th><th>Wrong</th><th>Correct</th></tr><tr><td>Tense Error</td><td>She go yesterday.</td><td>She went yesterday.</td></tr><tr><td>S-V Agreement</td><td>He don't know.</td><td>He doesn't know.</td></tr><tr><td>Article Error</td><td>a honest person</td><td>an honest person</td></tr><tr><td>Preposition</td><td>interested on music</td><td>interested in music</td></tr><tr><td>Wrong form</td><td>She sings beautifull.</td><td>She sings beautifully.</td></tr><tr><td>Double comparative</td><td>more better</td><td>better</td></tr><tr><td>Redundant 'to'</td><td>reach to the station</td><td>reach the station</td></tr><tr><td>Indirect Q word order</td><td>asked where did she live.</td><td>asked where she lived.</td></tr></table></div><div class="tip-box"><div class="tip-title">💡 Error Checklist</div><ul><li>Tense consistency — one main tense throughout?</li><li>Subject-verb agreement — singular subject → singular verb.</li><li>Articles — a, an, the, or no article?</li><li>Prepositions — correct idiomatic preposition?</li><li>Word form — adjective vs. adverb; noun vs. verb.</li></ul></div></div>`},{title:'Letter Writing',content:`<div class="lesson-section"><div class="lesson-h2">✉️ Formal & Informal Letters</div><div class="lesson-h3">Formal Letter Format</div><div class="formula-box">[Your Address]
+[Date]
+[Receiver's Designation & Address]
+
+Dear Sir/Madam,
+Subject: [Clear subject line]
+
+[Para 1: State your purpose clearly.]
+[Para 2: Details and supporting points.]
+[Para 3: Expected action / thanks.]
+
+Yours faithfully / Yours sincerely,
+[Your Name]</div><div class="lesson-h3">Key Grammar in Formal Letters</div><div class="example-box"><p>Use formal modals: <em>I would like to...</em>, <em>I request you to...</em></p><p>Avoid contractions: <em>do not</em> (not don't), <em>I would</em> (not I'd)</p><p>Use passive: <em>The matter has been brought to my attention.</em></p></div><div class="lesson-h3">Informal Letter Format</div><div class="formula-box">[Your Address]
+[Date]
+
+Dear [First Name],
+
+[Opening — greet / ask about them]
+[Body — share news, stories]
+[Closing — wishes, look forward to reply]
+
+Your friend / With love,
+[Your Name]</div><div class="tip-box"><div class="tip-title">💡 Key Tips</div><ul><li>Formal: Yours faithfully (name unknown) / Yours sincerely (name known).</li><li>Always write a clear subject line in formal letters.</li><li>Proofread: capitals, full stops, commas, spelling.</li><li>Informal letters: contractions OK — I've, you're, we'll, can't.</li></ul></div></div>`}]}];
+
+const QUESTIONS={tenses:[{q:"She __ every morning at 6 a.m.",opts:["study","studies","is studying","studied"],ans:1,exp:"'She' is 3rd person singular. Simple Present → V1+s/es. 'studies' is correct."},{q:"Look! The children __ in the garden.",opts:["play","are playing","played","have played"],ans:1,exp:"'Look!' signals an action happening right now → Present Continuous (are + V-ing)."},{q:"By the time I arrived, she __ already __.",opts:["has / left","is / leaving","had already left","already left"],ans:2,exp:"Past Perfect (had + V3) for the earlier of two past actions. 'had already left' is correct."},{q:"This time next year, I __ in college.",opts:["will study","will be studying","am studying","study"],ans:1,exp:"'This time next year' + in progress → Future Continuous (will be + V-ing)."},{q:"I __ never __ the Himalayas in winter.",opts:["have / seen","had / seen","did / see","was / seeing"],ans:0,exp:"Life experience with 'never' → Present Perfect: 'have never seen'."},{q:"She __ her homework before dinner yesterday.",opts:["finished","had finished","has finished","was finishing"],ans:1,exp:"Action completed before another past event → Past Perfect: 'had finished'."},{q:"Water __ at 100 degrees Celsius.",opts:["is boiling","boiled","boils","has boiled"],ans:2,exp:"Scientific fact → Simple Present: 'boils'."},{q:"He __ a book when I called him last night.",opts:["reads","has read","was reading","had read"],ans:2,exp:"Background action in progress at a past moment → Past Continuous: 'was reading'."},{q:"We __ here since 2018.",opts:["live","lived","have lived","are living"],ans:2,exp:"Action started in the past, still continuing, with 'since' → Present Perfect: 'have lived'."},{q:"The train __ at 7 a.m. tomorrow according to the schedule.",opts:["leaves","will leave","is leaving","left"],ans:0,exp:"Timetable/schedule → Simple Present. 'leaves' is correct even for future schedules."}],articles:[{q:"She is __ honest person.",opts:["a","an","the","—"],ans:1,exp:"'Honest' begins with a vowel sound (/ɒnɪst/), so use 'an'."},{q:"He plays __ guitar beautifully.",opts:["a","an","the","—"],ans:2,exp:"Musical instruments take the definite article 'the'."},{q:"__ children love playing outdoors. (general statement)",opts:["A","An","The","—"],ans:3,exp:"General plural nouns take no article (zero article)."},{q:"I saw __ eagle flying over __ river.",opts:["an / the","a / the","an / a","the / the"],ans:0,exp:"'Eagle' starts with a vowel sound → 'an'. The specific river → 'the'."},{q:"She has __ European passport.",opts:["a","an","the","—"],ans:0,exp:"'European' starts with the sound /juː/ (consonant sound) → use 'a', not 'an'."},{q:"__ Everest is the highest peak in the world.",opts:["The","A","An","—"],ans:3,exp:"Individual mountain peaks don't take an article: 'Mount Everest' (no article)."},{q:"He is __ engineer working for __ government.",opts:["an / the","a / the","an / a","the / a"],ans:0,exp:"'Engineer' starts with a vowel sound → 'an'. Specific institution → 'the government'."},{q:"We had __ lunch at noon.",opts:["a","an","the","—"],ans:3,exp:"Meals don't take articles in general usage: 'have lunch', 'have dinner'."},{q:"Open __ door, please.",opts:["a","an","the","—"],ans:2,exp:"When both speaker and listener know which door is meant → definite article 'the'."},{q:"__ honesty is the best policy.",opts:["A","An","The","—"],ans:3,exp:"Abstract nouns used in a general sense take no article."}],prepositions:[{q:"She was born __ 1998.",opts:["in","on","at","by"],ans:0,exp:"Years use 'in': born in 1998."},{q:"The match starts __ 3 o'clock __ Saturday.",opts:["at / on","on / at","in / on","at / at"],ans:0,exp:"Exact time → 'at'. Day of week → 'on'."},{q:"He has been waiting here __ 9 a.m.",opts:["for","since","by","during"],ans:1,exp:"'Since' is used with a point in time (9 a.m.)."},{q:"I have been studying English __ five years.",opts:["since","for","in","by"],ans:1,exp:"'For' is used with a period/duration of time (five years)."},{q:"The book is __ the shelf.",opts:["in","on","at","by"],ans:1,exp:"Surfaces use 'on': on the shelf, on the table, on the wall."},{q:"She sat __ her two sisters.",opts:["among","between","beside","near"],ans:1,exp:"'Between' is used when there are exactly two people or things."},{q:"He walked __ the bridge to the other side.",opts:["through","across","along","past"],ans:1,exp:"'Across' means from one side to the other of a surface or expanse."},{q:"Please submit the assignment __ Friday.",opts:["until","by","since","during"],ans:1,exp:"'By' indicates a deadline — not later than Friday."},{q:"She is very good __ mathematics.",opts:["in","at","on","for"],ans:1,exp:"The fixed collocation is 'good at'."},{q:"They met __ a conference __ January.",opts:["at / in","in / in","on / in","at / on"],ans:0,exp:"Specific event/location → 'at'. Month → 'in'."}],transformation:[{q:"He reads a newspaper every morning. (Change to Passive)",opts:["A newspaper is read by him every morning.","A newspaper was read by him every morning.","A newspaper reads by him.","A newspaper has been read by him."],ans:0,exp:"Simple Present passive: Object + is/are + V3 + by + subject."},{q:"She said, 'I am very tired.' (Indirect Speech)",opts:["She said that she is very tired.","She said that she was very tired.","She told that she was very tired.","She said that I was very tired."],ans:1,exp:"Reporting verb 'said' → backshift: 'am' → 'was'. Pronoun 'I' → 'she'."},{q:"He asked, 'Where do you live?' (Indirect Speech)",opts:["He asked where did I live.","He asked where I lived.","He asked where do I live.","He asked that where I lived."],ans:1,exp:"WH-questions in indirect speech: normal word order (subject + verb), no auxiliary 'did'."},{q:"She studies every night, __ (add question tag)",opts:["isn't she?","does she?","doesn't she?","did she?"],ans:2,exp:"Positive sentence → negative tag. 'studies' → does → doesn't she?"},{q:"The teacher was explaining the lesson. (Passive)",opts:["The lesson was explained by the teacher.","The lesson was being explained by the teacher.","The lesson is being explained.","The lesson had been explained."],ans:1,exp:"Past Continuous passive: was/were + being + V3."},{q:"'Close the door,' he said to me. (Indirect Speech)",opts:["He said me to close the door.","He told me to close the door.","He asked me that close the door.","He told me that to close the door."],ans:1,exp:"Commands: told/asked + object + to + V1."},{q:"They will build a new hospital here. (Passive)",opts:["A new hospital will built here.","A new hospital will be building here.","A new hospital will be built here.","A new hospital is built here."],ans:2,exp:"Future passive: will + be + V3."},{q:"She asked, 'Are you coming?' (Indirect Speech)",opts:["She asked if I was coming.","She asked that I was coming.","She asked whether am I coming.","She asked if was I coming."],ans:0,exp:"Yes/No questions → 'if/whether' + normal word order + backshift."},{q:"He can swim very well, __ (question tag)",opts:["isn't he?","doesn't he?","can't he?","couldn't he?"],ans:2,exp:"Modal 'can' → tag uses same modal in negative: 'can't he?'"},{q:"Let's start the meeting, __",opts:["shall we?","will we?","won't we?","don't we?"],ans:0,exp:"'Let's...' always takes 'shall we?' as its question tag."}],clauses:[{q:"__ she was tired, she continued working.",opts:["Because","Although","Since","So that"],ans:1,exp:"'Although' introduces a contrast clause — she worked despite being tired."},{q:"He studied hard __ he could pass the exam.",opts:["because","although","so that","unless"],ans:2,exp:"'So that' introduces a purpose clause — he studied for the purpose of passing."},{q:"The boy __ helped me is my neighbour. (Adjective clause)",opts:["which","who","whom","whose"],ans:1,exp:"'Who' is used for people as the subject of the adjective (relative) clause."},{q:"I don't know __ he will come or not.",opts:["that","if","whether","what"],ans:2,exp:"'Whether...or not' introduces an indirect Yes/No question as a noun clause."},{q:"She left __ the rain started.",opts:["after","although","so that","because"],ans:0,exp:"'After' is a time conjunction showing sequence."},{q:"__ you hurry, you will miss the bus.",opts:["Although","While","Unless","As soon as"],ans:2,exp:"'Unless' = 'if not'. Unless you hurry = If you don't hurry."},{q:"She is not only clever __ also hardworking.",opts:["but","and","or","yet"],ans:0,exp:"'Not only...but also' is a correlative conjunction pair."},{q:"He ran __ fast __ he collapsed.",opts:["too / to","such / that","so / that","very / that"],ans:2,exp:"'So...that' is a result clause: He ran so fast that he collapsed."},{q:"__ the film ended, we went home.",opts:["While","During","As soon as","Although"],ans:2,exp:"'As soon as' means immediately after — a time clause."},{q:"__ he nor she attended the meeting.",opts:["Both","Either","Neither","Not only"],ans:2,exp:"'Neither...nor' is a correlative conjunction for negative addition."}],conditionals:[{q:"If you heat ice, it __.",opts:["melts","would melt","will melt","melted"],ans:0,exp:"Zero Conditional (always true): If + Present Simple, Present Simple."},{q:"If it __ tomorrow, we will cancel the picnic.",opts:["rains","rained","will rain","would rain"],ans:0,exp:"First Conditional: If + Present Simple (not future!), will + V1."},{q:"If I __ you, I would apologise.",opts:["am","was","were","had been"],ans:2,exp:"Second Conditional uses 'were' (not 'was') for all subjects in formal writing."},{q:"If she had studied harder, she __ the exam.",opts:["would pass","would have passed","will pass","had passed"],ans:1,exp:"Third Conditional main clause: would + have + V3."},{q:"He __ come if you had invited him.",opts:["would","would have","will","had"],ans:1,exp:"Third Conditional: would + have + V3. He would have come."},{q:"__ you mix red and blue, you get purple.",opts:["Unless","Although","If","Until"],ans:2,exp:"Zero Conditional for a fact: If + present, present."},{q:"If she __ the answer, she would have told you.",opts:["knows","knew","had known","would know"],ans:2,exp:"Third Conditional: If + Past Perfect (had + V3) = 'had known'."},{q:"Unless you work harder, you __ the exam.",opts:["fail","will fail","would fail","had failed"],ans:1,exp:"'Unless' = 'if not'. First Conditional: Unless + present → will + V1."},{q:"If I __ a million rupees, I would donate half of it.",opts:["have","had","would have","will have"],ans:1,exp:"Second Conditional: If + Past Simple (had) → would + V1."},{q:"Water __ at 0°C if you cool it enough.",opts:["will freeze","would freeze","freezes","froze"],ans:2,exp:"Zero Conditional for scientific fact: present simple in both clauses."}],modals:[{q:"You look pale. You __ see a doctor immediately.",opts:["can","might","should","used to"],ans:2,exp:"'Should' expresses advice or recommendation."},{q:"__ I come in? (formal permission)",opts:["Can","Should","May","Must"],ans:2,exp:"'May' is the formal way to ask for permission."},{q:"She __ speak three languages when she was young.",opts:["can","may","could","should"],ans:2,exp:"'Could' is the past tense of 'can', expressing past ability."},{q:"You __ bring food; it will be provided. (no need)",opts:["mustn't","needn't","shouldn't","mightn't"],ans:1,exp:"'Needn't' = absence of necessity. 'Mustn't' = prohibition. They are different!"},{q:"She has worked all day — she __ be tired.",opts:["should","might","must","can"],ans:2,exp:"'Must' expresses logical deduction / near certainty about the present."},{q:"__ we begin the presentation now? (suggestion)",opts:["Will","Should","Shall","Would"],ans:2,exp:"'Shall we' is used for suggestions or offers."},{q:"He __ smoke a lot, but he quit last year.",opts:["used to","would","could","should"],ans:0,exp:"'Used to' expresses a past habit that is no longer true."},{q:"You __ have told me earlier! (regret/criticism)",opts:["must","can","should","would"],ans:2,exp:"'Should have + V3' expresses regret or criticism about a past action."},{q:"__ you mind closing the window? (polite request)",opts:["Can","Shall","Would","May"],ans:2,exp:"'Would you mind...' is a very polite form of request."},{q:"I __ rather have tea than coffee. (preference)",opts:["would","should","could","might"],ans:0,exp:"'Would rather + V1' expresses preference between two choices."}],writing:[{q:"She don't like spicy food. (Find the error)",opts:["don't → doesn't","spicy → spicy's","food → foods","like → likes"],ans:0,exp:"Subject-verb agreement: 'She' is 3rd person singular → 'doesn't'."},{q:"He has went to school. (Find the error)",opts:["has → had","went → gone","to → for","school → the school"],ans:1,exp:"Present Perfect: have/has + V3. 'went' (V2) must be 'gone' (V3)."},{q:"She is more better at maths. (Find the error)",opts:["is → was","more better → better","at → in","maths → math"],ans:1,exp:"'Better' is already comparative. Never use 'more' with a comparative adjective."},{q:"I am living here since 2019. (Find the error)",opts:["am living → have been living","here → there","since → for","2019 → the year 2019"],ans:0,exp:"'Since' requires Present Perfect Continuous: 'have been living'."},{q:"She said me to come early. (Find the error)",opts:["said → told","me → to me","to come → coming","early → earlier"],ans:0,exp:"'Said' cannot take an indirect object directly. Use 'told me'."},{q:"We reached to the station on time. (Find the error)",opts:["reached to → reached","on → in","time → times","We → Us"],ans:0,exp:"'Reach' is transitive and does not need 'to'. Use 'reached the station'."},{q:"He asked where did she live. (Find the error)",opts:["asked → questioned","where did she live → where she lived","asked where → asked that where","she → her"],ans:1,exp:"Indirect questions: normal word order (subject + verb), no auxiliary 'did'."},{q:"Choose the correct sentence:",opts:["Neither the teacher nor the students was present.","Neither the teacher nor the students were present.","Neither the teacher or the students were present.","Neither the teacher and the students was present."],ans:1,exp:"With 'neither...nor', the verb agrees with the nearer subject ('students' = plural → 'were')."},{q:"Choose the correct sentence:",opts:["She hardly works every day.","She works very hardly every day.","She works very hard every day.","She is working very hard every days."],ans:2,exp:"'Hard' is an adverb meaning 'with effort'. 'Hardly' means 'almost not'."},{q:"Which is the correct formal letter closing?",opts:["Yours lovingly","Yours truly casual","Yours faithfully / sincerely","Your's faithfully"],ans:2,exp:"Formal letters end with 'Yours faithfully' (recipient unknown) or 'Yours sincerely' (known). No apostrophe."}]};
+
+let state={currentTopic:null,currentLesson:0,quizQuestions:[],quizIndex:0,quizAnswers:[],quizTopic:null,scores:{},testType:'quick',testQuestions:[],testIndex:0,testAnswers:[]};
+
+function renderHome(){
+  const grid=document.getElementById('topic-grid');
+  grid.innerHTML='';
+  TOPICS.forEach((t,i)=>{
+    const s=state.scores[t.id];
+    const pct=s?Math.round(s.correct/s.total*100):0;
+    const card=document.createElement('div');
+    card.className='topic-card fade-in';
+    card.style.setProperty('--accent-color',t.color);
+    card.style.animationDelay=`${i*.07}s`;
+    card.innerHTML=`<div class="topic-icon">${t.icon}</div><div class="topic-num">Topic ${i+1}</div>
+      <div class="topic-name">${t.name}</div><div class="topic-desc">${t.desc}</div>
+      <div class="topic-meta">${t.tags.map(tag=>`<span class="tag">${tag}</span>`).join('')}</div>
+      ${s?`<div class="topic-progress"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+        <div class="progress-label">${s.correct}/${s.total} correct · ${pct}%</div></div>`:''}`;
+    card.onclick=()=>openTopic(t.id);
+    grid.appendChild(card);
+  });
+  updateHomeStats();
+}
+
+function updateHomeStats(){
+  const ids=Object.keys(state.scores);
+  const completed=ids.filter(id=>state.scores[id].total>0).length;
+  document.getElementById('completed-stat').textContent=completed;
+  if(ids.length>0){
+    const totC=ids.reduce((a,id)=>a+state.scores[id].correct,0);
+    const totT=ids.reduce((a,id)=>a+state.scores[id].total,0);
+    document.getElementById('avg-score-stat').textContent=totT>0?Math.round(totC/totT*100)+'%':'—';
+  }
+}
+
+function openTopic(id){
+  const topic=TOPICS.find(t=>t.id===id);
+  state.currentTopic=topic;state.currentLesson=0;
+  document.getElementById('learn-title').textContent=`${topic.icon} ${topic.name}`;
+  document.getElementById('learn-title').style.color=topic.color;
+  renderLessonTabs(topic);renderLesson(topic,0);showScreen('learn-screen');
+}
+
+function renderLessonTabs(topic){
+  document.getElementById('lesson-tabs').innerHTML=topic.lessons.map((l,i)=>
+    `<button class="tab ${i===0?'active':''}" onclick="switchLesson(${i})">${l.title}</button>`).join('');
+}
+
+function switchLesson(i){
+  state.currentLesson=i;
+  document.querySelectorAll('.tab').forEach((t,idx)=>t.classList.toggle('active',idx===i));
+  renderLesson(state.currentTopic,i);
+}
+
+function renderLesson(topic,i){document.getElementById('lesson-content').innerHTML=topic.lessons[i].content;}
+
+function startTopicQuiz(){
+  const topic=state.currentTopic;state.quizTopic=topic;
+  const qs=[...QUESTIONS[topic.id]];
+  for(let i=qs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qs[i],qs[j]]=[qs[j],qs[i]];}
+  state.quizQuestions=qs.slice(0,10);state.quizIndex=0;state.quizAnswers=[];
+  document.getElementById('quiz-topic-name').textContent=`${topic.icon} ${topic.name}`;
+  showScreen('quiz-screen');renderQuestion();
+}
+
+function renderQuestion(){
+  const q=state.quizQuestions[state.quizIndex];const total=state.quizQuestions.length;
+  document.getElementById('quiz-counter').textContent=`Question ${state.quizIndex+1} / ${total}`;
+  document.getElementById('quiz-progress').style.width=`${(state.quizIndex/total)*100}%`;
+  document.getElementById('next-btn').disabled=true;
+  const L=['A','B','C','D'];
+  document.getElementById('quiz-question-area').innerHTML=`<div class="question-card fade-in">
+    <div class="q-number">Question ${state.quizIndex+1}</div><div class="q-text">${q.q}</div>
+    <div class="options">${q.opts.map((opt,i)=>`<div class="option" id="opt-${i}" onclick="selectOption(${i})">
+      <div class="option-letter">${L[i]}</div><span>${opt}</span></div>`).join('')}</div>
+    <div class="explanation" id="explanation">${q.exp}</div></div>`;
+}
+
+function selectOption(chosen){
+  const q=state.quizQuestions[state.quizIndex];
+  const opts=document.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  if(chosen===q.ans){opts[chosen].classList.add('correct');}
+  else{opts[chosen].classList.add('wrong');opts[q.ans].classList.add('correct');}
+  document.getElementById('explanation').classList.add('show');
+  state.quizAnswers.push({chosen,correct:q.ans});
+  document.getElementById('next-btn').disabled=false;
+}
+
+function nextQuestion(){
+  state.quizIndex++;
+  if(state.quizIndex>=state.quizQuestions.length){showQuizResult();}
+  else{renderQuestion();}
+}
+
+function showQuizResult(){
+  const correct=state.quizAnswers.filter(a=>a.chosen===a.correct).length;
+  const total=state.quizAnswers.length;const pct=Math.round(correct/total*100);
+  state.scores[state.quizTopic.id]={correct,total};
+  const em=pct>=90?'🏆':pct>=70?'🎉':pct>=50?'📚':'💪';
+  const tl=pct>=90?'Outstanding!':pct>=70?'Well Done!':pct>=50?'Keep Practising!':'Room to Grow!';
+  document.getElementById('result-emoji').textContent=em;
+  document.getElementById('result-title').textContent=tl;
+  document.getElementById('result-subtitle').textContent=`${state.quizTopic.name} Quiz — ${pct}% Score`;
+  document.getElementById('score-big').textContent=correct;
+  document.getElementById('score-of').textContent=`/ ${total}`;
+  document.getElementById('bd-correct').textContent=correct;
+  document.getElementById('bd-wrong').textContent=total-correct;
+  document.getElementById('bd-pct').textContent=pct+'%';
+  const circ=document.getElementById('score-circle');
+  circ.style.transition='none';circ.style.strokeDashoffset='427';
+  setTimeout(()=>{circ.style.transition='stroke-dashoffset 1s ease';circ.style.strokeDashoffset=427-(427*pct/100);},200);
+  document.getElementById('review-list').style.display='none';
+  showScreen('result-screen');updateHomeStats();
+}
+
+function showReview(){
+  const rl=document.getElementById('review-list');rl.style.display='block';
+  rl.innerHTML='<div class="lesson-h3" style="margin-bottom:1rem;">Answer Review</div>'+
+    state.quizAnswers.map((a,i)=>{
+      const isC=a.chosen===a.correct;
+      const q=state.quizQuestions[i];
+      return `<div class="review-item ${isC?'correct-item':'wrong-item'}">
+        <div class="review-q">${i+1}. ${q.q}</div>
+        <div class="review-a">Correct: <span class="correct">${q.opts[a.correct]}</span>
+        ${!isC?` | Your answer: <span class="wrong">${q.opts[a.chosen]}</span>`:' ✓'}</div></div>`;
+    }).join('');
+  rl.scrollIntoView({behavior:'smooth'});
+}
+
+function retryQuiz(){startTopicQuiz();}
+
+function startFullTest(){
+  document.getElementById('test-setup-view').style.display='';
+  document.getElementById('test-quiz-view').style.display='none';
+  showScreen('test-screen');
+}
+
+function selectTestType(el,type){
+  document.querySelectorAll('.test-option-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');state.testType=type;
+}
+
+function launchFullTest(){
+  const perTopic=state.testType==='quick'?3:10;let allQs=[];
+  TOPICS.forEach(t=>{
+    const qs=[...QUESTIONS[t.id]];
+    for(let i=qs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qs[i],qs[j]]=[qs[j],qs[i]];}
+    qs.slice(0,perTopic).forEach(q=>allQs.push({...q,topicId:t.id,topicName:t.name,topicIcon:t.icon}));
+  });
+  for(let i=allQs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[allQs[i],allQs[j]]=[allQs[j],allQs[i]];}
+  state.testQuestions=allQs;state.testIndex=0;state.testAnswers=[];
+  document.getElementById('test-setup-view').style.display='none';
+  document.getElementById('test-quiz-view').style.display='';
+  renderTestQuestion();
+}
+
+function renderTestQuestion(){
+  const q=state.testQuestions[state.testIndex];const total=state.testQuestions.length;
+  document.getElementById('test-topic-label').textContent=`${q.topicIcon} ${q.topicName}`;
+  document.getElementById('test-counter').textContent=`Question ${state.testIndex+1} / ${total}`;
+  document.getElementById('test-progress').style.width=`${(state.testIndex/total)*100}%`;
+  document.getElementById('test-next-btn').disabled=true;
+  const L=['A','B','C','D'];
+  document.getElementById('test-question-area').innerHTML=`<div class="question-card fade-in">
+    <div class="q-number">Q${state.testIndex+1} · ${q.topicName}</div><div class="q-text">${q.q}</div>
+    <div class="options">${q.opts.map((opt,i)=>`<div class="option" onclick="selectTestOption(${i})">
+      <div class="option-letter">${L[i]}</div><span>${opt}</span></div>`).join('')}</div>
+    <div class="explanation" id="test-explanation">${q.exp}</div></div>`;
+}
+
+function selectTestOption(chosen){
+  const q=state.testQuestions[state.testIndex];
+  const opts=document.querySelectorAll('#test-question-area .option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  if(chosen===q.ans){opts[chosen].classList.add('correct');}
+  else{opts[chosen].classList.add('wrong');opts[q.ans].classList.add('correct');}
+  document.getElementById('test-explanation').classList.add('show');
+  state.testAnswers.push({chosen,correct:q.ans,topicId:q.topicId});
+  document.getElementById('test-next-btn').disabled=false;
+}
+
+function nextTestQuestion(){
+  state.testIndex++;
+  if(state.testIndex>=state.testQuestions.length){showTestResult();}
+  else{renderTestQuestion();}
+}
+
+function showTestResult(){
+  const correct=state.testAnswers.filter(a=>a.chosen===a.correct).length;
+  const total=state.testAnswers.length;const pct=Math.round(correct/total*100);
+  const tr={};
+  state.testAnswers.forEach(a=>{
+    if(!tr[a.topicId])tr[a.topicId]={correct:0,total:0};
+    tr[a.topicId].total++;if(a.chosen===a.correct)tr[a.topicId].correct++;
+  });
+  Object.assign(state.scores,tr);
+  const em=pct>=90?'🏆':pct>=70?'🎉':pct>=50?'📚':'💪';
+  const tl=pct>=90?'Outstanding!':pct>=70?'Great Work!':pct>=50?'Keep Practising!':'Room to Grow!';
+  document.getElementById('result-emoji').textContent=em;
+  document.getElementById('result-title').textContent=tl;
+  document.getElementById('result-subtitle').textContent=`Full Grammar Test — ${pct}% Score`;
+  document.getElementById('score-big').textContent=correct;
+  document.getElementById('score-of').textContent=`/ ${total}`;
+  document.getElementById('bd-correct').textContent=correct;
+  document.getElementById('bd-wrong').textContent=total-correct;
+  document.getElementById('bd-pct').textContent=pct+'%';
+  const circ=document.getElementById('score-circle');
+  circ.style.transition='none';circ.style.strokeDashoffset='427';
+  setTimeout(()=>{circ.style.transition='stroke-dashoffset 1.2s ease';circ.style.strokeDashoffset=427-(427*pct/100);},300);
+  state.quizAnswers=state.testAnswers.map((a,i)=>({chosen:a.chosen,correct:a.correct}));
+  state.quizQuestions=state.testQuestions;
+  document.getElementById('review-list').style.display='none';
+  showScreen('result-screen');updateHomeStats();
+}
+
+function confirmExitTest(){if(confirm('Exit test? Progress will be lost.'))goHome();}
+
+function renderProgress(){
+  document.getElementById('progress-grid').innerHTML=TOPICS.map(t=>{
+    const s=state.scores[t.id];const pct=s?Math.round(s.correct/s.total*100):null;
+    return `<div class="prog-card">
+      <div class="prog-card-top"><div class="prog-icon">${t.icon}</div>
+        <div class="prog-score" style="color:${t.color}">${pct!==null?pct+'%':'Not taken'}</div></div>
+      <div class="prog-name">${t.name}</div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct||0}%;background:${t.color}"></div></div>
+      ${s?`<div class="progress-label" style="margin-top:.3rem">${s.correct} / ${s.total} correct</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='home-screen')renderHome();
+  if(id==='progress-screen')renderProgress();
+}
+
+function goHome(){showScreen('home-screen');}
+renderHome();
+</script>
+</body>
+</html>
